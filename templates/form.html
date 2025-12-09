@@ -1,21 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}Generate Quotation{% endblock %}
+{% block title %}OPIAN Investment Application{% endblock %}
 
 {% block content %}
 <div class="mb-8">
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">Application for OPIAN Income Agreements</h1>
     <p class="text-gray-600">Complete the form below to generate a quotation document for your client.</p>
 </div>
 
 <form action="{{ url_for('generate') }}" method="POST" class="space-y-8">
+    
+    <!-- Section 1: Investor Details -->
     <div class="bg-white shadow-md rounded-lg p-8">
         <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-blue-600 mb-6 flex items-center">
             <span class="material-icons text-blue-600 mr-2">person</span>
-            Client Information
+            1. Investor Details
         </h2>
         
         <div class="space-y-6">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div>
                     <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Title</label>
                     <select id="title" name="title" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
@@ -27,20 +30,16 @@
                         <option value="Prof">Prof</option>
                     </select>
                 </div>
-                <div>
-                    <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name <span class="text-red-500">*</span></label>
+                <div class="md:col-span-3">
+                    <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Names <span class="text-red-500">*</span></label>
                     <input type="text" id="first_name" name="first_name" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
-                </div>
-                <div>
-                    <label for="surname" class="block text-sm font-medium text-gray-700 mb-2">Surname <span class="text-red-500">*</span></label>
-                    <input type="text" id="surname" name="surname" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                 </div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label for="id_passport" class="block text-sm font-medium text-gray-700 mb-2">ID / Passport Number <span class="text-red-500">*</span></label>
-                    <input type="text" id="id_passport" name="id_passport" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    <label for="surname" class="block text-sm font-medium text-gray-700 mb-2">Surname <span class="text-red-500">*</span></label>
+                    <input type="text" id="surname" name="surname" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                 </div>
                 <div>
                     <label for="date_of_birth" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
@@ -49,114 +48,721 @@
             </div>
             
             <div>
-                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
-                <input type="email" id="email" name="email" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                <label for="id_passport" class="block text-sm font-medium text-gray-700 mb-2">ID or Passport Number (if foreign national) <span class="text-red-500">*</span></label>
+                <input type="text" id="id_passport" name="id_passport" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
             </div>
             
             <div>
-                <label for="contact_number" class="block text-sm font-medium text-gray-700 mb-2">Contact Number</label>
-                <input type="tel" id="contact_number" name="contact_number" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                <label for="physical_address" class="block text-sm font-medium text-gray-700 mb-2">Physical Address</label>
+                <textarea id="physical_address" name="physical_address" rows="2" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition"></textarea>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="md:col-span-3">
+                    <label for="postal_address" class="block text-sm font-medium text-gray-700 mb-2">Postal Address</label>
+                    <textarea id="postal_address" name="postal_address" rows="2" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition"></textarea>
+                </div>
+                <div>
+                    <label for="postal_code" class="block text-sm font-medium text-gray-700 mb-2">Code</label>
+                    <input type="text" id="postal_code" name="postal_code" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="tel_home" class="block text-sm font-medium text-gray-700 mb-2">Tel (Home)</label>
+                    <input type="tel" id="tel_home" name="tel_home" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="tel_mobile" class="block text-sm font-medium text-gray-700 mb-2">Tel (Mobile)</label>
+                    <input type="tel" id="tel_mobile" name="tel_mobile" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="tel_work" class="block text-sm font-medium text-gray-700 mb-2">Tel (Work)</label>
+                    <input type="tel" id="tel_work" name="tel_work" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                <input type="email" id="email" name="email" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Is the Entity registered in South Africa?</label>
+                    <div class="flex gap-6 mt-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="entity_registered_sa" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Yes</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="entity_registered_sa" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">No</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label for="sa_income_tax_no" class="block text-sm font-medium text-gray-700 mb-2">South African Income Tax No.</label>
+                    <input type="text" id="sa_income_tax_no" name="sa_income_tax_no" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Are you Exempt from Dividend's Withholding Tax?</label>
+                    <div class="flex gap-6 mt-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="dividend_tax_exempt" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Yes</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="dividend_tax_exempt" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">No</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Do you have tax obligations outside of South Africa?</label>
+                    <div class="flex gap-6 mt-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="tax_obligations_outside_sa" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Yes</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="tax_obligations_outside_sa" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">No</span>
+                        </label>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     
+    <!-- Section 2: Person Acting on Behalf of Investor -->
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-indigo-600 mb-6 flex items-center">
+            <span class="material-icons text-indigo-600 mr-2">supervised_user_circle</span>
+            2. Details of Person Acting on Behalf of the Investor
+        </h2>
+        
+        <p class="text-sm text-gray-500 mb-6">Complete this section only if someone is authorised to act on behalf of the Investor.</p>
+        
+        <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-3">Capacity in which the person is authorised:</label>
+                <div class="flex flex-wrap gap-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="capacity_curator" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Curator</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="capacity_guardian" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Guardian</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="capacity_executor" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Executor of Estate</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="capacity_poa" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Power of Attorney</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="capacity_discretionary_advisor" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Discretionary Financial Advisor</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div>
+                    <label for="rep_title" class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <select id="rep_title" name="rep_title" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        <option value="">Select...</option>
+                        <option value="Mr">Mr</option>
+                        <option value="Mrs">Mrs</option>
+                        <option value="Ms">Ms</option>
+                        <option value="Dr">Dr</option>
+                        <option value="Prof">Prof</option>
+                    </select>
+                </div>
+                <div class="md:col-span-3">
+                    <label for="rep_first_name" class="block text-sm font-medium text-gray-700 mb-2">First Names</label>
+                    <input type="text" id="rep_first_name" name="rep_first_name" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="rep_surname" class="block text-sm font-medium text-gray-700 mb-2">Surname</label>
+                    <input type="text" id="rep_surname" name="rep_surname" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="rep_id_passport" class="block text-sm font-medium text-gray-700 mb-2">ID or Passport Number</label>
+                    <input type="text" id="rep_id_passport" name="rep_id_passport" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div>
+                <label for="rep_physical_address" class="block text-sm font-medium text-gray-700 mb-2">Physical Address</label>
+                <textarea id="rep_physical_address" name="rep_physical_address" rows="2" class="w-full border-2 border-gray-300 rounded-lg px-4 py-3 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition"></textarea>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="rep_tel_home" class="block text-sm font-medium text-gray-700 mb-2">Tel (Home)</label>
+                    <input type="tel" id="rep_tel_home" name="rep_tel_home" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="rep_tel_mobile" class="block text-sm font-medium text-gray-700 mb-2">Tel (Mobile)</label>
+                    <input type="tel" id="rep_tel_mobile" name="rep_tel_mobile" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="rep_tel_work" class="block text-sm font-medium text-gray-700 mb-2">Tel (Work)</label>
+                    <input type="tel" id="rep_tel_work" name="rep_tel_work" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div>
+                <label for="rep_email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" id="rep_email" name="rep_email" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 3: Investment Details -->
     <div class="bg-white shadow-md rounded-lg p-8">
         <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-green-600 mb-6 flex items-center">
             <span class="material-icons text-green-600 mr-2">trending_up</span>
-            Investment Details
+            3. Investment Details
         </h2>
         
         <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-3">Source of Funds</label>
+                <div class="flex flex-wrap gap-4">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="source_savings" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Savings</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="source_bonus" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Bonus</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="source_inheritance" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Inheritance</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="source_salary" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Salary</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="checkbox" name="source_other" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Other</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div>
+                <label for="source_other_details" class="block text-sm font-medium text-gray-700 mb-2">If other, please provide further details</label>
+                <input type="text" id="source_other_details" name="source_other_details" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+            </div>
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label for="investment_amount" class="block text-sm font-medium text-gray-700 mb-2">Investment Amount (R) <span class="text-red-500">*</span></label>
+                    <label for="investment_amount" class="block text-sm font-medium text-gray-700 mb-2">Total Investment Amount (R)</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
-                        <input type="text" id="investment_amount" name="investment_amount" required placeholder="0.00" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        <input type="text" id="investment_amount" name="investment_amount" placeholder="0.00" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                     </div>
                 </div>
                 <div>
-                    <label for="product_type" class="block text-sm font-medium text-gray-700 mb-2">Product Type</label>
-                    <select id="product_type" name="product_type" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
-                        <option value="">Select...</option>
-                        <option value="Capital Appreciation">Capital Appreciation</option>
-                        <option value="Income Fund">Income Fund</option>
-                        <option value="Balanced Fund">Balanced Fund</option>
-                        <option value="Growth Fund">Growth Fund</option>
-                        <option value="Shareholder Income Plan">Shareholder Income Plan</option>
-                    </select>
-                </div>
-            </div>
-            
-            <div>
-                <label for="portfolio_choice" class="block text-sm font-medium text-gray-700 mb-2">Portfolio Choice</label>
-                <select id="portfolio_choice" name="portfolio_choice" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
-                    <option value="">Select...</option>
-                    <option value="FDN-3Yr Capital Appreciation">FDN-3Yr Capital Appreciation</option>
-                    <option value="FDN-3Yr Income">FDN-3Yr Income</option>
-                    <option value="Conservative Portfolio">Conservative Portfolio</option>
-                    <option value="Moderate Portfolio">Moderate Portfolio</option>
-                    <option value="Aggressive Portfolio">Aggressive Portfolio</option>
-                </select>
-            </div>
-            
-            <div>
-                <label for="source_of_funds" class="block text-sm font-medium text-gray-700 mb-2">Source of Funds</label>
-                <select id="source_of_funds" name="source_of_funds" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
-                    <option value="">Select...</option>
-                    <option value="Savings">Savings</option>
-                    <option value="Bonus">Bonus</option>
-                    <option value="Inheritance">Inheritance</option>
-                    <option value="Salary">Salary</option>
-                    <option value="Pension">Pension</option>
-                    <option value="Investment Proceeds">Investment Proceeds</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label for="debit_order_amount" class="block text-sm font-medium text-gray-700 mb-2">Debit Order Amount (R) <span class="text-gray-400 text-xs">(Optional)</span></label>
+                    <label for="debit_order_amount" class="block text-sm font-medium text-gray-700 mb-2">Total Debit Order Amount (R)</label>
                     <div class="relative">
                         <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
                         <input type="text" id="debit_order_amount" name="debit_order_amount" placeholder="0.00" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                     </div>
                 </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-4">Investment/Model Portfolio Choice</h3>
+                <p class="text-sm text-gray-500 mb-4">You may invest in one or a combination of Investment Portfolios and/or Model Portfolios.</p>
+                
+                <div class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="portfolio_1_name" class="block text-sm font-medium text-gray-700 mb-2">Portfolio Name</label>
+                            <input type="text" id="portfolio_1_name" name="portfolio_1_name" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <label for="portfolio_1_once_off" class="block text-sm font-medium text-gray-700 mb-2">Once-off Investment %</label>
+                            <input type="text" id="portfolio_1_once_off" name="portfolio_1_once_off" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <label for="portfolio_1_recurring" class="block text-sm font-medium text-gray-700 mb-2">Recurring Debit Order %</label>
+                            <input type="text" id="portfolio_1_recurring" name="portfolio_1_recurring" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <input type="text" id="portfolio_2_name" name="portfolio_2_name" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_2_once_off" name="portfolio_2_once_off" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_2_recurring" name="portfolio_2_recurring" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <input type="text" id="portfolio_3_name" name="portfolio_3_name" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_3_once_off" name="portfolio_3_once_off" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_3_recurring" name="portfolio_3_recurring" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <input type="text" id="portfolio_4_name" name="portfolio_4_name" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_4_once_off" name="portfolio_4_once_off" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                        <div>
+                            <input type="text" id="portfolio_4_recurring" name="portfolio_4_recurring" placeholder="%" class="w-full h-10 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-4">Phase In's</h3>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Do you require a Phase-in?</label>
+                    <div class="flex gap-6">
+                        <label class="flex items-center">
+                            <input type="radio" name="require_phase_in" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Yes</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="require_phase_in" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">No</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                    <div>
+                        <label for="phase_in_source_portfolio" class="block text-sm font-medium text-gray-700 mb-2">Source Portfolio Name</label>
+                        <input type="text" id="phase_in_source_portfolio" name="phase_in_source_portfolio" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                    <div>
+                        <label for="phase_in_portfolio_class" class="block text-sm font-medium text-gray-700 mb-2">Portfolio Class</label>
+                        <input type="text" id="phase_in_portfolio_class" name="phase_in_portfolio_class" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                    <div>
+                        <label for="phase_in_amount" class="block text-sm font-medium text-gray-700 mb-2">Amount to be Phased in (R)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
+                            <input type="text" id="phase_in_amount" name="phase_in_amount" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phase in period</label>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <label class="flex items-center">
+                                <input type="radio" name="phase_in_period" value="3 months" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">3 months</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="phase_in_period" value="6 months" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">6 months</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="phase_in_period" value="9 months" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">9 months</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="phase_in_period" value="12 months" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">12 months</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-4">3.1 Alternative Investment Details - Shareholder Income Plan</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                    <div>
+                        <label for="sip_shares_purchased" class="block text-sm font-medium text-gray-700 mb-2">Shares Purchased</label>
+                        <input type="text" id="sip_shares_purchased" name="sip_shares_purchased" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                    <div>
+                        <label for="sip_amount_paid" class="block text-sm font-medium text-gray-700 mb-2">Amount Paid (R)</label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
+                            <input type="text" id="sip_amount_paid" name="sip_amount_paid" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="sip_term" class="block text-sm font-medium text-gray-700 mb-2">Term</label>
+                        <input type="text" id="sip_term" name="sip_term" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Do you require Regular withdrawals?</label>
+                        <div class="flex gap-6">
+                            <label class="flex items-center">
+                                <input type="radio" name="require_regular_withdrawals" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">Yes</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="require_regular_withdrawals" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">No</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Do you require CPI increases?</label>
+                        <div class="flex gap-6">
+                            <label class="flex items-center">
+                                <input type="radio" name="require_cpi_increases" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">Yes</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="require_cpi_increases" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                                <span class="ml-2 text-gray-700">No</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
                 <div>
-                    <label for="debit_order_start_date" class="block text-sm font-medium text-gray-700 mb-2">Debit Order Start Date</label>
-                    <input type="date" id="debit_order_start_date" name="debit_order_start_date" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    <label for="initial_withdrawal_amount" class="block text-sm font-medium text-gray-700 mb-2">Initial Withdrawal Amount (R)</label>
+                    <div class="relative w-full md:w-1/2">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
+                        <input type="text" id="initial_withdrawal_amount" name="initial_withdrawal_amount" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
                 </div>
             </div>
         </div>
     </div>
     
+    <!-- Section 4: Bank Authority -->
     <div class="bg-white shadow-md rounded-lg p-8">
-        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-purple-600 mb-6 flex items-center">
-            <span class="material-icons text-purple-600 mr-2">badge</span>
-            Financial Advisor Details
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-orange-600 mb-6 flex items-center">
+            <span class="material-icons text-orange-600 mr-2">account_balance</span>
+            4. Bank Authority (Debit Order)
         </h2>
         
         <div class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label for="advisor_name" class="block text-sm font-medium text-gray-700 mb-2">Advisor Name <span class="text-red-500">*</span></label>
+                    <label for="debit_commencement_date" class="block text-sm font-medium text-gray-700 mb-2">Commencement Date</label>
+                    <input type="date" id="debit_commencement_date" name="debit_commencement_date" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Payment Date</label>
+                    <div class="flex gap-6 mt-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="preferred_payment_date" value="5th of month" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">5th of month</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="preferred_payment_date" value="15th of month" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">15th of month</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Annual Debit Order Escalation %</label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="annual_escalation" value="0%" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">0%</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="annual_escalation" value="5%" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">5%</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="annual_escalation" value="10%" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">10%</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="annual_escalation" value="15%" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">15%</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="annual_escalation" value="20%" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">20%</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Debit Order Collection Frequency</label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="collection_frequency" value="Monthly" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Monthly</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="collection_frequency" value="Quarterly" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Quarterly</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="collection_frequency" value="Bi-Annually" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Bi-Annually</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="collection_frequency" value="Annually" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Annually</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-lg font-medium text-gray-800 pt-4 border-t border-gray-200">Account Holder Information</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="debit_account_name" class="block text-sm font-medium text-gray-700 mb-2">Account Name</label>
+                    <input type="text" id="debit_account_name" name="debit_account_name" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="debit_account_no" class="block text-sm font-medium text-gray-700 mb-2">Account No.</label>
+                    <input type="text" id="debit_account_no" name="debit_account_no" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="debit_bank" class="block text-sm font-medium text-gray-700 mb-2">Bank</label>
+                    <input type="text" id="debit_bank" name="debit_bank" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="debit_branch" class="block text-sm font-medium text-gray-700 mb-2">Branch</label>
+                    <input type="text" id="debit_branch" name="debit_branch" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="debit_branch_code" class="block text-sm font-medium text-gray-700 mb-2">Branch Code</label>
+                    <input type="text" id="debit_branch_code" name="debit_branch_code" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Type of Account</label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="debit_account_type" value="Current" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Current</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="debit_account_type" value="Savings" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Savings</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="debit_account_type" value="Transmission" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Transmission</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Is the above account the account of the Investor?</label>
+                <div class="flex gap-6">
+                    <label class="flex items-center">
+                        <input type="radio" name="debit_account_is_investor" value="Yes" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Yes</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="debit_account_is_investor" value="No" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">No</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 5: Investor's Banking Details -->
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-teal-600 mb-6 flex items-center">
+            <span class="material-icons text-teal-600 mr-2">credit_card</span>
+            5. Investor's Banking Details
+        </h2>
+        <p class="text-sm text-gray-500 mb-6">Please attach proof of banking details when submitting this application.</p>
+        
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="investor_account_name" class="block text-sm font-medium text-gray-700 mb-2">Account Name</label>
+                    <input type="text" id="investor_account_name" name="investor_account_name" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="investor_account_no" class="block text-sm font-medium text-gray-700 mb-2">Account No.</label>
+                    <input type="text" id="investor_account_no" name="investor_account_no" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="investor_bank" class="block text-sm font-medium text-gray-700 mb-2">Bank</label>
+                    <input type="text" id="investor_bank" name="investor_bank" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="investor_branch" class="block text-sm font-medium text-gray-700 mb-2">Branch</label>
+                    <input type="text" id="investor_branch" name="investor_branch" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="investor_branch_code" class="block text-sm font-medium text-gray-700 mb-2">Branch Code</label>
+                    <input type="text" id="investor_branch_code" name="investor_branch_code" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Type of Account</label>
+                    <div class="flex flex-wrap gap-4 mt-2">
+                        <label class="flex items-center">
+                            <input type="radio" name="investor_account_type" value="Current" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Current</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="investor_account_type" value="Savings" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Savings</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="investor_account_type" value="Transmission" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <span class="ml-2 text-gray-700">Transmission</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 6: Fees -->
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-amber-600 mb-6 flex items-center">
+            <span class="material-icons text-amber-600 mr-2">payments</span>
+            6. Fees
+        </h2>
+        
+        <div class="space-y-6">
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-4">(a) Initial Fees (Excl. VAT)</h3>
+                <p class="text-sm text-gray-500 mb-4">These fees are deducted before the investment into your selected portfolios.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="initial_fee_lump_sum" class="block text-sm font-medium text-gray-700 mb-2">Financial Advisor Fee: Lump Sum Investments %</label>
+                        <input type="text" id="initial_fee_lump_sum" name="initial_fee_lump_sum" placeholder="%" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                    <div>
+                        <label for="initial_fee_debit_order" class="block text-sm font-medium text-gray-700 mb-2">Financial Advisor Fee: Per Debit Order %</label>
+                        <input type="text" id="initial_fee_debit_order" name="initial_fee_debit_order" placeholder="%" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-gray-800 mb-4">(b) Annual Fees (Excl. VAT)</h3>
+                <p class="text-sm text-gray-500 mb-4">These fees are deducted monthly, proportionately from your investment balance by selling units.</p>
+                
+                <div class="mb-6">
+                    <label for="annual_advisor_fee" class="block text-sm font-medium text-gray-700 mb-2">Financial Advisor Fee %</label>
+                    <input type="text" id="annual_advisor_fee" name="annual_advisor_fee" placeholder="%" class="w-full md:w-1/3 h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                
+                <div class="bg-white rounded-lg p-4 border border-gray-200">
+                    <h4 class="text-sm font-medium text-gray-700 mb-3">Annual Administration Fee:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="text-sm text-gray-600">First R1,500,000</div>
+                            <div class="text-lg font-semibold text-blue-700">1.45%</div>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="text-sm text-gray-600">Next R4,500,000</div>
+                            <div class="text-lg font-semibold text-blue-700">0.50%</div>
+                        </div>
+                        <div class="p-3 bg-blue-50 rounded-lg">
+                            <div class="text-sm text-gray-600">Over R6,000,000</div>
+                            <div class="text-lg font-semibold text-blue-700">0.45%</div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-3">The Fee scale above is calculated on a weighted average basis and is subject to a minimum of R240 per annum.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Section 7: Financial Advisor Details -->
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-purple-600 mb-6 flex items-center">
+            <span class="material-icons text-purple-600 mr-2">badge</span>
+            7. Financial Advisor Details
+        </h2>
+        
+        <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">The FSP is appointed by the Investor with:</label>
+                <div class="flex gap-6 mt-2">
+                    <label class="flex items-center">
+                        <input type="radio" name="fsp_discretion" value="No Discretion" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">No Discretion</span>
+                    </label>
+                    <label class="flex items-center">
+                        <input type="radio" name="fsp_discretion" value="Full Discretion" class="w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-500">
+                        <span class="ml-2 text-gray-700">Full Discretion</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="advisor_name" class="block text-sm font-medium text-gray-700 mb-2">Financial Advisor Name <span class="text-red-500">*</span></label>
                     <input type="text" id="advisor_name" name="advisor_name" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                 </div>
                 <div>
-                    <label for="advisor_code" class="block text-sm font-medium text-gray-700 mb-2">Advisor Code</label>
+                    <label for="advisor_code" class="block text-sm font-medium text-gray-700 mb-2">Financial Advisor Code</label>
                     <input type="text" id="advisor_code" name="advisor_code" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                 </div>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label for="advisor_email" class="block text-sm font-medium text-gray-700 mb-2">Advisor Email</label>
-                    <input type="email" id="advisor_email" name="advisor_email" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
-                </div>
-                <div>
-                    <label for="advisor_mobile" class="block text-sm font-medium text-gray-700 mb-2">Advisor Mobile</label>
+                    <label for="advisor_mobile" class="block text-sm font-medium text-gray-700 mb-2">Tel (Mobile)</label>
                     <input type="tel" id="advisor_mobile" name="advisor_mobile" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
                 </div>
+                <div>
+                    <label for="advisor_work" class="block text-sm font-medium text-gray-700 mb-2">Tel (Work)</label>
+                    <input type="tel" id="advisor_work" name="advisor_work" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div>
+                <label for="advisor_email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                <input type="email" id="advisor_email" name="advisor_email" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
             </div>
         </div>
     </div>
