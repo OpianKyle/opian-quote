@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Quotation{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <p class="text-gray-600">Complete the form below to generate a quotation document for your client.</p>
+</div>
+
+<form action="{{ url_for('generate') }}" method="POST" class="space-y-8">
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-blue-600 mb-6 flex items-center">
+            <span class="material-icons text-blue-600 mr-2">person</span>
+            Client Information
+        </h2>
+        
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <select id="title" name="title" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        <option value="">Select...</option>
+                        <option value="Mr">Mr</option>
+                        <option value="Mrs">Mrs</option>
+                        <option value="Ms">Ms</option>
+                        <option value="Dr">Dr</option>
+                        <option value="Prof">Prof</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="first_name" name="first_name" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="surname" class="block text-sm font-medium text-gray-700 mb-2">Surname <span class="text-red-500">*</span></label>
+                    <input type="text" id="surname" name="surname" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="id_passport" class="block text-sm font-medium text-gray-700 mb-2">ID / Passport Number <span class="text-red-500">*</span></label>
+                    <input type="text" id="id_passport" name="id_passport" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="date_of_birth" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" id="email" name="email" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+            </div>
+            
+            <div>
+                <label for="contact_number" class="block text-sm font-medium text-gray-700 mb-2">Contact Number</label>
+                <input type="tel" id="contact_number" name="contact_number" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-green-600 mb-6 flex items-center">
+            <span class="material-icons text-green-600 mr-2">trending_up</span>
+            Investment Details
+        </h2>
+        
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="investment_amount" class="block text-sm font-medium text-gray-700 mb-2">Investment Amount (R) <span class="text-red-500">*</span></label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
+                        <input type="text" id="investment_amount" name="investment_amount" required placeholder="0.00" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                </div>
+                <div>
+                    <label for="product_type" class="block text-sm font-medium text-gray-700 mb-2">Product Type</label>
+                    <select id="product_type" name="product_type" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                        <option value="">Select...</option>
+                        <option value="Capital Appreciation">Capital Appreciation</option>
+                        <option value="Income Fund">Income Fund</option>
+                        <option value="Balanced Fund">Balanced Fund</option>
+                        <option value="Growth Fund">Growth Fund</option>
+                        <option value="Shareholder Income Plan">Shareholder Income Plan</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <label for="portfolio_choice" class="block text-sm font-medium text-gray-700 mb-2">Portfolio Choice</label>
+                <select id="portfolio_choice" name="portfolio_choice" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    <option value="">Select...</option>
+                    <option value="FDN-3Yr Capital Appreciation">FDN-3Yr Capital Appreciation</option>
+                    <option value="FDN-3Yr Income">FDN-3Yr Income</option>
+                    <option value="Conservative Portfolio">Conservative Portfolio</option>
+                    <option value="Moderate Portfolio">Moderate Portfolio</option>
+                    <option value="Aggressive Portfolio">Aggressive Portfolio</option>
+                </select>
+            </div>
+            
+            <div>
+                <label for="source_of_funds" class="block text-sm font-medium text-gray-700 mb-2">Source of Funds</label>
+                <select id="source_of_funds" name="source_of_funds" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    <option value="">Select...</option>
+                    <option value="Savings">Savings</option>
+                    <option value="Bonus">Bonus</option>
+                    <option value="Inheritance">Inheritance</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Pension">Pension</option>
+                    <option value="Investment Proceeds">Investment Proceeds</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="debit_order_amount" class="block text-sm font-medium text-gray-700 mb-2">Debit Order Amount (R) <span class="text-gray-400 text-xs">(Optional)</span></label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-500">R</span>
+                        <input type="text" id="debit_order_amount" name="debit_order_amount" placeholder="0.00" class="w-full h-12 border-2 border-gray-300 rounded-lg pl-10 pr-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                    </div>
+                </div>
+                <div>
+                    <label for="debit_order_start_date" class="block text-sm font-medium text-gray-700 mb-2">Debit Order Start Date</label>
+                    <input type="date" id="debit_order_start_date" name="debit_order_start_date" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white shadow-md rounded-lg p-8">
+        <h2 class="text-xl font-semibold text-gray-800 pb-4 border-b-2 border-purple-600 mb-6 flex items-center">
+            <span class="material-icons text-purple-600 mr-2">badge</span>
+            Financial Advisor Details
+        </h2>
+        
+        <div class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="advisor_name" class="block text-sm font-medium text-gray-700 mb-2">Advisor Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="advisor_name" name="advisor_name" required class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="advisor_code" class="block text-sm font-medium text-gray-700 mb-2">Advisor Code</label>
+                    <input type="text" id="advisor_code" name="advisor_code" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="advisor_email" class="block text-sm font-medium text-gray-700 mb-2">Advisor Email</label>
+                    <input type="email" id="advisor_email" name="advisor_email" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+                <div>
+                    <label for="advisor_mobile" class="block text-sm font-medium text-gray-700 mb-2">Advisor Mobile</label>
+                    <input type="tel" id="advisor_mobile" name="advisor_mobile" class="w-full h-12 border-2 border-gray-300 rounded-lg px-4 focus:ring-4 focus:ring-blue-200 focus:border-blue-500 focus:ring-opacity-50 transition">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-12 flex flex-col md:flex-row md:justify-end">
+        <button type="submit" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg font-semibold rounded-lg hover:shadow-lg transition-shadow flex items-center justify-center">
+            <span class="material-icons mr-2">file_download</span>
+            Generate Quotation
+        </button>
+    </div>
+</form>
+{% endblock %}
